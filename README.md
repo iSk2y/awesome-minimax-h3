@@ -71,6 +71,7 @@ There is no official minimum-VRAM figure. Best verified data points as of 2026-0
 
 - Official framing: full-precision footprint **123.6 GB → 42.5 GB** with the pruned int8 release; with dynamic offloading H3 can "run locally on a GPU like the RTX 3060" ([ComfyUI blog](https://blog.comfy.org/p/minimax-h3-day-0-support-in-comfyui))
 - Measured staged VRAM ([community benchmark](https://huggingface.co/lilcheaty/MiniMax-H3-NVFP4), RTX PRO 6000): pruned int8 DiT ≈ **20.0 GB** @ 2.17 s/it; pruned NVFP4 DiT ≈ **11.9 GB** @ 1.90 s/it (NVFP4 needs Blackwell / RTX 50-series)
+- Measured end-to-end on **RTX 3060 12GB** ([independent benchmark](https://www.minimaxh3tutorial.com/rtx-3060); maintained by its author, not affiliated with this list): Ref2VA, 1344×768, 124 frames @ 24 fps, pruned int8 convrot DiT + nvfp4 text encoder, ComfyUI 0.31.0 / PyTorch 2.13.0+cu130 / driver 580.173.02, no SageAttention or Turbo LoRA — peak VRAM **11,649 MiB (94.8% of 12,288 MiB)**, peak system RAM **43,587 MiB** and **43,907 MiB**, wall time **2,581.8 s** and **2,579.8 s** across two runs with byte-identical output. On this configuration system RAM, not VRAM, is the binding constraint: 32 GB total (32,768 MiB) sits below both RAM peaks.
 
 | VRAM | Feasible? | Suggested setup |
 | --- | --- | --- |
